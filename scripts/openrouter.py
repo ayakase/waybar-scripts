@@ -163,7 +163,7 @@ def build_output(total_credits, total_usage, stats, stale=False):
             runway = "< 1 day"
         else:
             runway = f"~{days_left} days"
-        lines.append(f"7-day avg: ${stats['avg_7d']:.2f}/day → {runway} left")
+        lines.append(f"Est. runway: {runway} at ${stats['avg_7d']:.2f}/day")
     if stale:
         lines.append("Source: /activity (analytics failed, today excluded)")
     lines.append(f"Updated: {stats['updated']}")
