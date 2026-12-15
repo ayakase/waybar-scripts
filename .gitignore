@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+site-packages/
+.python-version
+
+# Secrets / local configuration
+.env
+.env.*
+*.key
+*.pem
+*.secret
+secrets*
+hosts.yml
+*_key.txt
+
+# Editors / OS
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/

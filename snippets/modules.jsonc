@@ -1,0 +1,103 @@
+{
+    // Optional Waybar definitions for the scripts in this repo.
+    // Copy to ~/.config/waybar/modules/custom-scripts.jsonc and replace
+    // /home/YOUR_USER with your home directory.
+    //
+    // HyDE layouts already include ~/.config/waybar/modules/*json*, so the
+    // file is picked up automatically. For a plain Waybar config, add it to
+    // "include" in config.jsonc.
+    //
+    // Wire the groups into your layout, for example:
+    //   "modules-left":  ["group/pill#powerprofile", ...]
+    //   "modules-right": ["group/pill#openrouter", "group/pill#bluetooth", ...]
+
+    "custom/temps": {
+        "exec": "/home/YOUR_USER/.config/waybar/scripts/temps.py",
+        "return-type": "json",
+        "interval": 2,
+        "tooltip": true
+    },
+    "custom/fanrpm": {
+        "exec": "/home/YOUR_USER/.config/waybar/scripts/fanrpm.py",
+        "return-type": "json",
+        "interval": 2,
+        "tooltip": true
+    },
+    "group/pill#powerprofile": {
+        "orientation": "inherit",
+        "modules": [
+            "custom/pp-saver",
+            "custom/pp-balanced",
+            "custom/pp-performance"
+        ]
+    },
+    "custom/pp-saver": {
+        "exec": "/home/YOUR_USER/.config/waybar/scripts/powerprofile.py saver",
+        "return-type": "json",
+        "interval": 2,
+        "signal": 9,
+        "tooltip": true,
+        "on-click": "/home/YOUR_USER/.config/waybar/scripts/powerprofile.py set power-saver"
+    },
+    "custom/pp-balanced": {
+        "exec": "/home/YOUR_USER/.config/waybar/scripts/powerprofile.py balanced",
+        "return-type": "json",
+        "interval": 2,
+        "signal": 9,
+        "tooltip": true,
+        "on-click": "/home/YOUR_USER/.config/waybar/scripts/powerprofile.py set balanced"
+    },
+    "custom/pp-performance": {
+        "exec": "/home/YOUR_USER/.config/waybar/scripts/powerprofile.py performance",
+        "return-type": "json",
+        "interval": 2,
+        "signal": 9,
+        "tooltip": true,
+        "on-click": "/home/YOUR_USER/.config/waybar/scripts/powerprofile.py set performance"
+    },
+    "custom/caffeine": {
+        "exec": "/home/YOUR_USER/.config/waybar/scripts/caffeine.py",
+        "on-click": "/home/YOUR_USER/.config/waybar/scripts/caffeine.py --toggle",
+        "return-type": "json",
+        "interval": 5,
+        "signal": 8,
+        "tooltip": true
+    },
+    "custom/media": {
+        "exec": "/home/YOUR_USER/.config/waybar/scripts/mediastatus.py",
+        "return-type": "json",
+        "format": "{}",
+        "restart-interval": 2,
+        "tooltip": true,
+        "on-click": "playerctl play-pause",
+        "on-scroll-up": "playerctl position 1-",
+        "on-scroll-down": "playerctl position 1+"
+    },
+    "group/pill#bluetooth": {
+        "orientation": "inherit",
+        "modules": [
+            "custom/bluetooth-battery"
+        ]
+    },
+    "custom/bluetooth-battery": {
+        "exec": "/home/YOUR_USER/.config/waybar/scripts/bluetooth-battery.py",
+        "return-type": "json",
+        "format": "{}",
+        "restart-interval": 3,
+        "tooltip": true,
+        "on-click": "pkill -SIGUSR1 -f bluetooth-battery.py",
+        "on-click-right": "blueman-manager"
+    },
+    "group/pill#openrouter": {
+        "orientation": "inherit",
+        "modules": [
+            "custom/openrouter"
+        ]
+    },
+    "custom/openrouter": {
+        "exec": "/home/YOUR_USER/.config/waybar/scripts/openrouter.py",
+        "return-type": "json",
+        "interval": 180,
+        "tooltip": true
+    }
+}
